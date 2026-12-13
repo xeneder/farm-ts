@@ -1,6 +1,6 @@
 import Cell from './Cell';
-import Canvas from '../Canvas';
-import Game from '../Game';
+import Canvas from '../core/Canvas';
+import Game from '../core/Game';
 
 /** Class that represents wheat */
 export default class Wheat extends Cell {

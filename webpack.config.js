@@ -1,59 +1,37 @@
 const path = require('path');
 
-module.exports = {
-  mode: 'development',
+module.exports = (env, argv) => ({
   entry: './src/main.js',
-  devtool: 'inline-source-map',
+  devtool: argv.mode === 'production' ? false : 'inline-source-map',
   output: {
     filename: 'bundle.js',
     path: path.resolve(__dirname, 'dist'),
-    publicPath: '/'
+    assetModuleFilename: 'img/[name][ext]',
+    clean: true
   },
   module: {
     rules: [
       {
         test: /\.html$/,
-        exclude: /node_modules/,
-        use: [
-          {
-            loader: 'file-loader',
-            options: {
-              name: './[name].[ext]'
-            }
-          }
-        ]
+        type: 'asset/resource',
+        generator: {
+          filename: '[name][ext]'
+        }
       },
       {
         test: /\.css$/,
         use: ['style-loader', 'css-loader']
       },
       {
-        test: /\.woff$/,
-        use: [
-          {
-            loader: 'file-loader',
-            options: {
-              name: './font/[name].[ext]'
-            }
-          }
-        ]
-      },
-      {
-        test: /\.(png|svg|jpg|gif)$/,
-        use: [
-          {
-            loader: 'file-loader',
-            options: {
-              name: '/img/[name].[ext]'
-            }
-          }
-        ]
+        test: /\.png$/,
+        type: 'asset/resource'
       }
     ]
   },
+  performance: {
+    maxAssetSize: 1024 * 1024
+  },
   devServer: {
-    contentBase: path.join(__dirname, 'dist'),
-    compress: true,
     port: 9000
   }
-};
+});

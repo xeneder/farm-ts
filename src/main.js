@@ -1,8 +1,7 @@
 import './index.html';
-import './main.css';
-import '../res/sprite.png';
-import Canvas from './Canvas.js';
-import Game from './Game.js';
+import './styles/main.css';
+import Canvas from './core/Canvas';
+import Game from './core/Game';
 
 new Canvas();
 new Game();

@@ -1,6 +1,6 @@
-import Canvas from '../Canvas';
-import Game from '../Game';
-import { spritesheet } from '../spritesheet';
+import Canvas from '../core/Canvas';
+import Game from '../core/Game';
+import { spritesheet } from '../core/spritesheet';
 
 /** Class that represent in-game graphical object */
 export default class Sprite {

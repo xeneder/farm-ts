@@ -1,5 +1,5 @@
 import Cell from './Cell';
-import Game from '../Game';
+import Game from '../core/Game';
 
 /** Parental class for Cows and Chickens */
 export default class Animal extends Cell {

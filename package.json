@@ -1,28 +1,21 @@
 {
   "name": "farm-ts",
   "version": "1.0.0",
-  "description": "",
-  "dependencies": {
-    "lodash": "^4.17.11"
-  },
-  "devDependencies": {
-    "css-loader": "^2.1.1",
-    "express": "^4.16.4",
-    "file-loader": "^1.1.11",
-    "html-loader": "^0.5.5",
-    "style-loader": "^0.23.1",
-    "ttf-loader": "^1.0.2",
-    "webpack": "^4.30.0",
-    "webpack-cli": "^3.3.0",
-    "webpack-dev-middleware": "^3.6.2",
-    "webpack-dev-server": "^3.3.1"
-  },
+  "description": "A small farming game on HTML5 canvas",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "webpack",
-    "start": "webpack-dev-server --open"
+    "start": "webpack serve --mode development --open",
+    "build": "webpack --mode production"
   },
-  "keywords": [],
-  "author": "",
-  "license": "CC BY-NC-ND"
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "license": "CC BY-NC-ND",
+  "devDependencies": {
+    "css-loader": "^7.1.5",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.2.1"
+  }
 }

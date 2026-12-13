@@ -1,10 +1,11 @@
 import { spritesheet } from './spritesheet';
-import Sprite from './actors/Sprite';
+import Sprite from '../actors/Sprite';
 import Canvas from './Canvas';
-import Cell from './actors/Cell';
-import Cow from './actors/Cow';
-import Chicken from './actors/Chicken';
-import Wheat from './actors/Wheat';
+import Cell from '../actors/Cell';
+import Cow from '../actors/Cow';
+import Chicken from '../actors/Chicken';
+import Wheat from '../actors/Wheat';
+import spriteUrl from '../assets/sprite.png';
 
 /** Main game class */
 export default class Game {
@@ -27,7 +28,7 @@ export default class Game {
     this.grid[6][6] = new Wheat(this);
 
     spritesheet.onload = () => this.draw();
-    spritesheet.src = './img/sprite.png';
+    spritesheet.src = spriteUrl;
 
     document.onclick = event => this.clickHandler(event);
 

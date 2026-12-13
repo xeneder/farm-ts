@@ -1,6 +1,6 @@
 import Sprite from './Sprite';
 import PickupSprite from './PickupSprite';
-import Game from '../Game';
+import Game from '../core/Game';
 
 /** Class that represent a grid cell. Can be either a Wheat or an Animal */
 export default class Cell extends Sprite {
